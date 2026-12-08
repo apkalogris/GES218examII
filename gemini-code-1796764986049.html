@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GES 218: Exam III / Final Study Guide (Fall 2026 — Ch. 17–23)</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 20px; line-height: 1.6; }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 6px; }
+        .subtitle { text-align: center; color: #5d6d7e; margin-top: 0; margin-bottom: 20px; font-size: 0.98em; }
+        .tabs { display: flex; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; gap: 4px; }
+        .tab-btn { background-color: #34495e; color: white; border: none; padding: 9px 14px; margin: 3px; cursor: pointer; border-radius: 5px; font-size: 14px; transition: 0.2s; }
+        .tab-btn:hover { background-color: #2c3e50; }
+        .tab-btn.active { background-color: #2980b9; font-weight: bold; }
+        .tab-btn.ch-btn { background-color: #1f618d; font-size: 13px; padding: 8px 12px; }
+        .tab-btn.ch-btn.active { background-color: #16a085; }
+        .tab-content { display: none; max-width: 940px; margin: 0 auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .tab-content.active { display: block; }
+
+        /* Chapter Concept Tabs */
+        .chap-header { border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; margin-bottom: 18px; }
+        .chap-header h2 { margin: 0; color: #2c3e50; }
+        .subtopics-box { background: #eef6fc; border-left: 4px solid #1f618d; padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; font-size: 0.95em; }
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 16px 0; }
+        .stat-card { background: #f8f9fa; border-left: 4px solid #2980b9; padding: 12px 14px; border-radius: 4px; }
+        .stat-card strong { display: block; color: #1f618d; font-size: 1.03em; }
+        .concept-list li { margin-bottom: 8px; }
+        .exam-callout { background: #fef9e7; border-left: 4px solid #f39c12; padding: 12px 16px; border-radius: 4px; margin-top: 16px; }
+
+        /* Multiple Choice */
+        .progress { font-weight: bold; color: #7f8c8d; margin-bottom: 15px; }
+        .mc-question { margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #eee; display: none; }
+        .mc-question.active-q { display: block; }
+        .mc-options button { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px; border: 1px solid #ccc; background: #fafafa; cursor: pointer; border-radius: 4px; font-size: 15px; transition: 0.2s; }
+        .mc-options button:hover:not(:disabled) { background: #e0f7fa; }
+        .correct-ans { background-color: #c8e6c9 !important; border-color: #2e7d32 !important; color: #1b5e20; font-weight: bold; }
+        .wrong-ans { background-color: #ffcdd2 !important; border-color: #c62828 !important; color: #b71c1c; text-decoration: line-through; }
+        .feedback { margin-top: 15px; padding: 10px; background: #f8f9fa; border-left: 4px solid #2980b9; font-style: italic; font-size: 0.95em; display: none; }
+        .nav-btns { margin-top: 20px; display: flex; justify-content: space-between; }
+        .nav-btns button { padding: 10px 20px; cursor: pointer; background: #2980b9; color: white; border: none; border-radius: 4px; }
+        .nav-btns button:disabled { background: #bdc3c7; cursor: not-allowed; }
+
+        /* Flashcards */
+        .flashcard { width: 100%; height: 250px; perspective: 1000px; margin-bottom: 20px; cursor: pointer; }
+        .flashcard-inner { width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; position: relative; }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back { width: 100%; height: 100%; position: absolute; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 30px; box-sizing: border-box; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); text-align: center; }
+        .flashcard-front { background-color: #3498db; color: white; font-size: 25px; font-weight: bold; }
+        .flashcard-back { background-color: #2ecc71; color: white; font-size: 16px; transform: rotateY(180deg); overflow-y: auto; }
+        .card-nav { text-align: center; margin-top: 10px; }
+        .card-nav button { padding: 10px 20px; cursor: pointer; background: #34495e; color: white; border: none; border-radius: 4px; margin: 0 10px; }
+
+        /* Matching */
+        .matching-container { display: flex; justify-content: space-between; gap: 20px; }
+        .matching-col { width: 48%; display: flex; flex-direction: column; gap: 10px; }
+        .match-item { padding: 12px; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 5px; cursor: pointer; text-align: center; font-size: 14px; transition: 0.2s; user-select: none; }
+        .match-item:hover { background: #e2e6e8; }
+        .match-item.selected { border-color: #f39c12; background: #fdf2e9; font-weight: bold; }
+        .match-item.matched { border-color: #27ae60; background: #d5f5e3; cursor: default; color: #2c3e50; opacity: 0.7; }
+        .reset-btn { display: block; margin: 20px auto; padding: 10px 20px; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <h1>GES 218: Exam III / Final Study Guide</h1>
+    <p class="subtitle">Aligned with Fall 2026 Study Guide (Ch. 17–23) • MCQs, 60 Flashcards, Matching & Chapter Tabs</p>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('mc', this)">Multiple Choice (48 Qs)</button>
+        <button class="tab-btn" onclick="showTab('flashcards', this)">Flashcards (60 Terms)</button>
+        <button class="tab-btn" onclick="showTab('matching', this)">Matching Drill</button>
+        <button class="tab-btn ch-btn" onclick="showTab('ch17', this)">Ch. 17: Waste</button>
+        <button class="tab-btn ch-btn" onclick="showTab('ch18', this)">Ch. 18: Air Pollution</button>
+        <button class="tab-btn ch-btn" onclick="showTab('ch19', this)">Ch. 19: Climate Change</button>
+        <button class="tab-btn ch-btn" onclick="showTab('ch20', this)">Ch. 20: Acid & Ozone</button>
+        <button class="tab-btn ch-btn" onclick="showTab('ch21', this)">Ch. 21: Mining</button>
+        <button class="tab-btn ch-btn" onclick="showTab('ch22', this)">Ch. 22: Nonrenewables</button>
+        <button class="tab-btn ch-btn" onclick="showTab('ch23', this)">Ch. 23: Renewables</button>
+    </div>
+
+    <!-- MULTIPLE CHOICE TAB -->
+    <div id="mc" class="tab-content active">
+        <h2>Chapters 17–23 Concepts, Global Stats & Critical Thinking</h2>
+        <div class="progress" id="mc-progress">Question 1 of 48</div>
+        <div id="quiz-container"></div>
+        <div class="nav-btns">
+            <button id="prev-btn" onclick="navMC(-1)" disabled>Previous</button>
+            <button id="next-btn" onclick="navMC(1)">Next</button>
+        </div>
+    </div>
+
+    <!-- FLASHCARDS TAB -->
+    <div id="flashcards" class="tab-content">
+        <h2>Key Terms & Definitions (Chapters 17–23)</h2>
+        <p style="text-align:center; font-size:0.9em; color:#7f8c8d;">Click the card to reveal the definition.</p>
+        <div class="flashcard" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+                <div class="flashcard-front" id="fc-front"></div>
+                <div class="flashcard-back" id="fc-back"></div>
+            </div>
+        </div>
+        <div class="card-nav">
+            <button onclick="navCard(-1)">&#8592; Prev</button>
+            <span id="fc-counter" style="font-weight: bold;"></span>
+            <button onclick="navCard(1)">Next &#8594;</button>
+        </div>
+    </div>
+
+    <!-- MATCHING TAB -->
+    <div id="matching" class="tab-content">
+        <h2>Definition Matching</h2>
+        <p style="text-align:center; font-size:0.9em; color:#7f8c8d;">Select a term on the left, then its definition on the right. (Loads 10 random terms per round).</p>
+        <div class="matching-container">
+            <div class="matching-col" id="match-terms"></div>
+            <div class="matching-col" id="match-defs"></div>
+        </div>
+        <button class="reset-btn" onclick="initMatching()">Load New Round</button>
+    </div>
+
+    <!-- CHAPTER 17 TAB -->
+    <div id="ch17" class="tab-content">
+        <div class="chap-header">
+            <h2>Chapter 17: Sustainable Waste Management</h2>
+        </div>
+        <div class="subtopics-box">
+            <strong>Fall 2026 Study Guide Outline & Qs (1, 4, 9, 10, 12):</strong> Municipal Waste: Tapping a Wasted Resource • Managing Our Municipal Solid Wastes Sustainably • Waste Disposal: The Final Option • Proper Disposal of Hazardous Waste.
+        </div>
+        <div class="stat-grid">
+            <div class="stat-card"><strong>~4.5–5 lbs/day U.S.</strong>U.S. per-capita MSW (~220M+ tons/yr) vs. Canada (~3.8 lbs/day) and Germany, France, Spain, and Italy (~2.2 lbs/day).</div>
+            <div class="stat-card"><strong>Paper Leads MSW</strong>Paper & paperboard (~34.2%), yard waste (~13.1%), food waste (~11.9%), plastics (~11.8%), metals (~7.6%), glass (~5.2%).</div>
+            <div class="stat-card"><strong>~32.5% Recovered</strong>Roughly 32.5% recycled/composted in U.S. MSW; ~55% sent to landfills and ~12.5% incinerated.</div>
+            <div class="stat-card"><strong>Up to 95% Energy Saved</strong>Recycling aluminum saves ~90–95% of energy vs. raw ore; "glassphalt" uses crushed glass in road paving.</div>
+        </div>
+        <ul class="concept-list">
+            <li><strong>Most Sustainable Approach (#1, #4, #10):</strong> <em>Source reduction</em> (buying durable goods, using items longer, smaller homes, avoiding "affluenza") is most sustainable because it prevents waste and virgin extraction first, followed by <em>reuse</em> and <em>recycling</em> (which require energy/processing).</li>
+            <li><strong>Source vs. End-Point Separation:</strong> Separating recyclables at the source ("source separation") yields cleaner materials than sorting mixed refuse later ("end-point separation").</li>
+            <li><strong>Landfills & Hazardous Waste (#9, #12):</strong> Sanitary landfills replace open dumps (RCRA) and require daily cover, leachate/methane management, and long-term monitoring. Hazardous waste management ranks reduction/reuse/recycling/detoxification ahead of disposal, and <strong>Love Canal</strong> (1978) helped drive <strong>Superfund</strong> liability laws.</li>
+        </ul>
+        <div class="exam-callout"><strong>Exam Edge:</strong> Know why reducing consumption beats recycling alone and remember Love Canal &rarr; Superfund accountability for hazardous waste sites.</div>
+    </div>
+
+    <!-- CHAPTER 18 TAB -->
+    <div id="ch18" class="tab-content">
+        <div class="chap-header">
+            <h2>Chapter 18: Air Pollution</h2>
+        </div>
+        <div class="subtopics-box">
+            <strong>Fall 2026 Study Guide Outline & Qs (4, 5, 13, 17):</strong> Case Study 18.1 • Pollution of the Atmosphere • Major Atmospheric Pollutants • Thermal Inversions • Air Pollution Control and Abatement.
+        </div>
+        <div class="stat-grid">
+            <div class="stat-card"><strong>CO & NO<sub>2</sub> Drops</strong>Clean Air Act controls brought sharp reductions in U.S. carbon monoxide (~90% drop in exposure noted in class) and nitrogen dioxide (~75% drop).</div>
+            <div class="stat-card"><strong>99.9% Baghouse Capture</strong>Filter baghouses capture up to ~99.9% of particulates; electrostatic precipitators target fine particles (&lt;1 µm); cyclones use centrifugal force.</div>
+            <div class="stat-card"><strong>1948 Donora Inversion</strong>Thermal inversion trapped industrial fumes over Donora, PA, causing 20 deaths and ~6,000 illnesses.</div>
+            <div class="stat-card"><strong>Platinum in Converters</strong>Catalytic converters use precious metals (including platinum) to oxidize CO/VOCs and reduce NO<sub>x</sub>, making them targets for theft.</div>
+        </div>
+        <ul class="concept-list">
+            <li><strong>Primary vs. Secondary & Major Pollutants:</strong> Primary pollutants enter directly (CO, SO<sub>x</sub>/SO<sub>2</sub>, NO<sub>x</sub>, particulates, VOCs, lead); secondary pollutants form in the atmosphere (ground-level/tropospheric ozone, photochemical smog, acids).</li>
+            <li><strong>Thermal Inversions (#13, #17):</strong> Under normal conditions, warm surface air rises and disperses pollution; during a <em>thermal inversion</em> (radiation or subsidence inversion), a warm "lid" aloft traps cooler air and pollutants near the ground.</li>
+            <li><strong>Urban Climate & Abatement:</strong> Particulates act as <em>condensation nuclei</em> and contribute to urban heat islands/dust domes. Controls include low-sulfur coal, scrubbers, catalytic converters, CAFE standards, and indoor measures (eliminate, isolate, ventilate).</li>
+        </ul>
+        <div class="exam-callout"><strong>Exam Edge:</strong> Be clear on how an inversion traps air pollutants near the surface and distinguish ground-level (tropospheric) ozone from stratospheric ozone.</div>
+    </div>
+
+    <!-- CHAPTER 19 TAB -->
+    <div id="ch19" class="tab-content">
+        <div class="chap-header">
+            <h2>Chapter 19: Global Warming and Climate Change</h2>
+        </div>
+        <div class="subtopics-box">
+            <strong>Fall 2026 Study Guide Outline & Qs (1, 3, 5):</strong> Global Energy Balance and the Greenhouse Effect • Greenhouse Gases and Their Sources • Are Global Warming and Global Climate Change Occurring? • Are Human Activities Causing Global Warming? • Predicted Impacts of Global Warming • Reducing or Eliminating Global Warming.
+        </div>
+        <div class="stat-grid">
+            <div class="stat-card"><strong>67% Absorbed / ~30–32% Reflected</strong>Roughly 67% of incoming solar radiation is absorbed/converted to heat; ~95% of sunlight is visible (55%) and infrared/heat (40%).</div>
+            <div class="stat-card"><strong>80% Fossil / 20% Deforestation</strong>Roughly 80% of human CO<sub>2</sub> emissions come from fossil fuels and ~20% from deforestation/land clearing.</div>
+            <div class="stat-card"><strong>CO<sub>2</sub>e Potency Comparison</strong>CO<sub>2</sub> is most abundant among human greenhouse gases, while CH<sub>4</sub> (~25x), N<sub>2</sub>O (~298x), and CFCs (~15,000x) have higher heat-trapping potency per molecule.</div>
+            <div class="stat-card"><strong>~6–8 in. Sea-Level Rise</strong>Sea levels have risen roughly 6–8 inches over the past century due largely to thermal expansion and melting land ice.</div>
+        </div>
+        <ul class="concept-list">
+            <li><strong>Greenhouse Effect vs. Warming vs. Climate Change (#1, #3):</strong> The natural <em>greenhouse effect</em> keeps Earth habitable; <em>global warming</em> is the rise in average surface/ocean temperatures; <em>global climate change</em> encompasses broader shifts in temperature, precipitation, storms, ice, and sea level.</li>
+            <li><strong>Natural vs. Human Drivers (#5):</strong> Natural drivers include <em>Milankovitch cycles</em> (axial wobble, tilt between ~22° and 25°, orbital shape), solar cycles, and volcanoes; modern warming reflects human greenhouse gas emissions tipping Earth's carbon balance.</li>
+            <li><strong>Impacts & Mitigation:</strong> Warming oceans, melting glaciers and ice sheets, heat waves/droughts, shifting precipitation and storm severity, and habitat/disease shifts—addressed via energy efficiency, renewables, forest protection, and policy.</li>
+        </ul>
+        <div class="exam-callout"><strong>Exam Edge:</strong> Don't confuse "weakest per-molecule greenhouse gas" (CO<sub>2</sub>) with "least important"—its huge volume and long lifetime drive major warming.</div>
+    </div>
+
+    <!-- CHAPTER 20 TAB -->
+    <div id="ch20" class="tab-content">
+        <div class="chap-header">
+            <h2>Chapter 20: Acid Deposition and Stratospheric Ozone Depletion</h2>
+        </div>
+        <div class="subtopics-box">
+            <strong>Fall 2026 Study Guide Outline & Qs (1, 2, 7, 11):</strong> Acid Deposition, sensitive areas, impacts on crops • Depletion of Stratospheric Ozone, how and why.
+        </div>
+        <div class="stat-grid">
+            <div class="stat-card"><strong>~60–70% H<sub>2</sub>SO<sub>4</sub> / ~30–40% HNO<sub>3</sub></strong>Acid deposition is dominated by sulfuric acid (from SO<sub>2</sub>) and nitric acid (from NO<sub>x</sub>); pH is logarithmic (10x per unit).</div>
+            <div class="stat-card"><strong>1 Cl &rarr; 100,000 O<sub>3</sub></strong>Chlorine atoms released from CFCs in the stratosphere (~9–18 miles up) catalytically destroy up to ~100,000 ozone molecules.</div>
+            <div class="stat-card"><strong>~100-Yr Residence Time</strong>Long-lived CFCs and lag times mean stratospheric ozone recovery (~25M km<sup>2</sup> Antarctic thinning) takes decades; N<sub>2</sub>O is now a major unregulated depleter.</div>
+            <div class="stat-card"><strong>Limestone vs. Granite</strong>Limestone (CaCO<sub>3</sub>) neutralizes acid better than low-buffering granite and soft-water lakes (e.g., Adirondacks, Northeast/Canada).</div>
+        </div>
+        <ul class="concept-list">
+            <li><strong>Acid Deposition Formation & Effects (#1, #2):</strong> SO<sub>2</sub> and NO<sub>x</sub> (from power plants, smelters, vehicles, and long-range transport such as Ohio/Midwest to Northeast/Canada) form sulfuric and nitric acids, damaging conifer needles/buds, leaching soil nutrients, mobilizing toxic metals (Al, Hg, Pb), harming fish/corals, and damaging crops/materials.</li>
+            <li><strong>Ozone Depletion & Why It Persists (#7, #11):</strong> Stratospheric ozone protects against UV-B radiation; CFCs and NO<sub>x</sub>/N<sub>2</sub>O deplete it, and thinning continues for decades due to long atmospheric lifetimes and transport lag times even after the Montreal Protocol.</li>
+        </ul>
+        <div class="exam-callout"><strong>Exam Edge:</strong> Remember the log pH scale (pH 4 is 100x more acidic than pH 6) and why ozone thinning lingers even after CFC phase-outs.</div>
+    </div>
+
+    <!-- CHAPTER 21 TAB -->
+    <div id="ch21" class="tab-content">
+        <div class="chap-header">
+            <h2>Chapter 21: Minerals, Mining, and a Sustainable Society</h2>
+        </div>
+        <div class="subtopics-box">
+            <strong>Fall 2026 Study Guide Outline & Qs (6, 9, 12):</strong> Supply and Demand • Can We Expand Our Mineral Supplies? • Environmental Impacts of Mineral Production - Mining Impact.
+        </div>
+        <div class="stat-grid">
+            <div class="stat-card"><strong>~4.5% Pop. / ~20% Use</strong>U.S. has ~4.5% of world population yet consumes ~20% of global mineral/energy resources and imports many strategic minerals.</div>
+            <div class="stat-card"><strong>Reserves &ne; Total Resources</strong><em>Reserves</em> are deposits economically and legally recoverable today; they shift with prices, technology, and regulations.</div>
+            <div class="stat-card"><strong>Bingham Canyon (UT)</strong>World's largest open-pit mine (~2.5 mi wide, ~0.75 mi deep), moving nearly half a million tons of ore/rock daily.</div>
+            <div class="stat-card"><strong>Ore Grade & Energy</strong>Lower-grade ores require moving/processing far more rock and much more energy per ton of metal.</div>
+        </div>
+        <ul class="concept-list">
+            <li><strong>Expanding Supplies vs. Sustainability (#6, #9):</strong> Optimists point to new finds, seawater/seafloor nodules, lower-grade ores, and substitutes; realists highlight high energy/ecological costs, limits to substitution, and why <em>reducing demand</em> and <em>recycling</em> (alongside removing virgin subsidies like depletion allowances) are more sustainable.</li>
+            <li><strong>Mining & Smelting Impacts (#12):</strong> Strip mining (removing <em>overburden</em>), subsurface mining (deepest/most hazardous), open-pit mining, and mountaintop removal/valley fills cause habitat loss, erosion, acid mine drainage (sulfides + air/water &rarr; sulfuric acid + toxic metals), and smelter emissions (SO<sub>2</sub>, As, Hg, Pb).</li>
+        </ul>
+        <div class="exam-callout"><strong>Exam Edge:</strong> Know the four mining types, acid mine drainage chemistry, and why lowering demand/recycling ranks above simply chasing lower-grade ores.</div>
+    </div>
+
+    <!-- CHAPTER 22 TAB -->
+    <div id="ch22" class="tab-content">
+        <div class="chap-header">
+            <h2>Chapter 22: Nonrenewable Energy Resources</h2>
+        </div>
+        <div class="subtopics-box">
+            <strong>Fall 2026 Study Guide Outline & Qs (4, 12, 17, 20):</strong> Global Energy Sources: An Overview • A Closer Look at Nonrenewable Energy Resources • The Nuclear Option: Is It Sustainable? • Reactor Safety.
+        </div>
+        <div class="stat-grid">
+            <div class="stat-card"><strong>Coal vs. Oil & Gas Leaders</strong>China leads global coal production and consumption (~50%+); the U.S. leads global crude oil and natural gas production.</div>
+            <div class="stat-card"><strong>Oil Sands Hubs</strong>Largest unconventional oil sands/heavy oil reserves are concentrated in <em>Venezuela</em> and <em>Alberta, Canada</em>.</div>
+            <div class="stat-card"><strong>Radiation Shielding</strong><em>Alpha</em> (stopped by paper/skin; risky if inhaled/ingested), <em>beta</em> (penetrates shallow tissue), <em>gamma</em> (high penetration; needs dense lead/concrete).</div>
+            <div class="stat-card"><strong>Fission & Long-Lived Waste</strong>Reactors use fission (e.g., U-235) with control rods/moderator; high-level waste stays hazardous for thousands of years.</div>
+        </div>
+        <ul class="concept-list">
+            <li><strong>Fossil Fuels & Unconventional Sources (#4, #12):</strong> Fossil fuels supply ~80–90% of global/industrial energy; coal varies by rank (e.g., high-carbon anthracite vs. lower-rank lignite), natural gas burns cleaner than coal/oil, and unconventional oil sands/shale face lower net energy and higher land/water impacts.</li>
+            <li><strong>Nuclear Option & Reactor Safety (#17, #20):</strong> Fission splits heavy nuclei while <em>fusion</em> joins light hydrogen isotopes (technically challenging commercially). Reactor safety depends on cooling, containment, and control rods to prevent overheating/<em>meltdown</em>, alongside long-term high-level waste isolation.</li>
+        </ul>
+        <div class="exam-callout"><strong>Exam Edge:</strong> Keep straight which countries lead coal (China) vs. oil/gas (U.S.), where major oil sands sit (Canada & Venezuela), and alpha/beta/gamma shielding.</div>
+    </div>
+
+    <!-- CHAPTER 23 TAB -->
+    <div id="ch23" class="tab-content">
+        <div class="chap-header">
+            <h2>Chapter 23: Creating a Sustainable System of Energy</h2>
+        </div>
+        <div class="subtopics-box">
+            <strong>Fall 2026 Study Guide Outline & Qs (1, 4, 6, 8, 9, 10):</strong> Energy Conservation and Energy Efficiency • Renewable Energy Strategies.
+        </div>
+        <div class="stat-grid">
+            <div class="stat-card"><strong>~30%+ Renewable Power</strong>Renewables supply roughly a third of global electricity generation (~31.7% in recent IRENA data), led historically by hydro and rapidly by solar/wind.</div>
+            <div class="stat-card"><strong>China Leads Scale; Nordics Share</strong>China leads total renewable generation/capacity; countries like Norway, Iceland, and Costa Rica achieve very high renewable electricity shares.</div>
+            <div class="stat-card"><strong>Conservation vs. Efficiency</strong><em>Conservation</em> cuts overall energy demand/use; <em>efficiency</em> gets more useful output per unit of energy input.</div>
+            <div class="stat-card"><strong>Geothermal & Bioenergy</strong>Geothermal thrives in volcanic/tectonic regions (e.g., Iceland, U.S. West, Indonesia); biomass supplies ~15% globally (up to ~90% in some developing areas).</div>
+        </div>
+        <ul class="concept-list">
+            <li><strong>Efficiency & Conservation First (#1, #4, #6):</strong> Cutting waste through efficiency (better insulation, LEDs, efficient appliances/vehicles) and conservation reduces emissions and lowers costs faster than building new supply alone.</li>
+            <li><strong>Renewable Strategies & Trade-Offs (#8, #9, #10):</strong> Solar (PV & thermal), wind (onshore/offshore), hydropower (large dams vs. ecological/river impacts), geothermal, and sustainable bioenergy each have geographic strengths and grid/storage/land trade-offs.</li>
+        </ul>
+        <div class="exam-callout"><strong>Exam Edge:</strong> Distinguish <em>total capacity/generation</em> (China/U.S. at scale) from <em>percentage of electricity</em> (hydro/geothermal/wind-heavy grids).</div>
+    </div>
+
+    <script>
+        function showTab(tabId, btnEl) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (btnEl) btnEl.classList.add('active');
+        }
+
+        // 60 Exam III Terms (Chapters 17-23)
+        const termData = [
+            { t: "Municipal Solid Waste (MSW)", d: "Everyday trash from homes, businesses, and institutions (excluding industrial/hazardous waste); U.S. averages roughly 4.5 lbs per person per day." },
+            { t: "Source Reduction", d: "The most sustainable waste strategy—preventing waste before it is generated by buying durable goods, building smaller homes, and consuming less." },
+            { t: "Affluenza", d: "A critique of consumerist culture driven by excessive materialism and rapid product turnover rather than lasting well-being." },
+            { t: "Source Separation", d: "Sorting recyclables (paper, glass, metals, plastics) at the point of generation rather than relying solely on sorting mixed trash later." },
+            { t: "End-Point Separation", d: "Separating recyclable materials after mixed municipal waste has already been collected, often at higher cost and lower material purity." },
+            { t: "Glassphalt", d: "A paving material that substitutes crushed recycled glass for a portion of mineral aggregate in asphalt." },
+            { t: "Thermophilic Composting", d: "Aerobic decomposition of organic waste that heats up (around 66°C / 150°F) enough to destroy many weed seeds and pathogens." },
+            { t: "Superfund (CERCLA)", d: "U.S. law passed after hazardous waste disasters like Love Canal to identify/clean up contaminated sites and hold polluters financially liable." },
+            { t: "Primary Air Pollutants", d: "Harmful substances emitted directly into the atmosphere from sources such as smokestacks or tailpipes (e.g., CO, SO2, NO, particulates, VOCs)." },
+            { t: "Secondary Air Pollutants", d: "Pollutants formed in the atmosphere through chemical reactions among primary pollutants, sunlight, or water (e.g., ozone, sulfuric and nitric acids)." },
+            { t: "Condensation Nuclei", d: "Microscopic airborne particles (dust, soot, aerosols) around which water vapor condenses to form cloud droplets and precipitation." },
+            { t: "Thermal Inversion", d: "A meteorological condition where warm air sits above cooler air near the ground, trapping pollutants and worsening smog or air pollution disasters." },
+            { t: "Donora Disaster (1948)", d: "A deadly air pollution event in Donora, Pennsylvania, where a thermal inversion trapped industrial emissions, causing 20 deaths and ~6,000 illnesses." },
+            { t: "Filter Baghouse", d: "An industrial air pollution control device that passes exhaust through fabric filter bags to trap up to ~99.9% of particulate matter." },
+            { t: "Electrostatic Precipitator", d: "A device that imparts electrical charges to fine particles (<1 µm) and collects them on oppositely charged plates." },
+            { t: "Cyclone Separator", d: "A mechanical collector that uses centrifugal force and gravity to spin heavier, larger particulates out of gas streams." },
+            { t: "Flue Gas Desulfurization (Scrubber)", d: "Technology—often using a limestone (CaCO3) slurry or mist—that removes sulfur dioxide (SO2) from power plant exhaust before release." },
+            { t: "Three-Way Catalytic Converter", d: "An automotive exhaust device that reduces NOx while oxidizing carbon monoxide (CO) and unburned hydrocarbons (VOCs) into less harmful gases." },
+            { t: "CAFE Standards", d: "Corporate Average Fuel Efficiency standards setting minimum average fuel economy levels for new vehicles sold in the United States." },
+            { t: "Radon", d: "A naturally occurring radioactive gas from uranium decay that seeps into buildings through foundation cracks and is a leading cause of lung cancer." },
+            { t: "Solar Energy Budget", d: "Roughly 67% of incoming solar radiation is absorbed/converted to heat by Earth's surface and atmosphere, with ~30–32% reflected back to space." },
+            { t: "Greenhouse Effect", d: "The natural warming process in which greenhouse gases (such as H2O, CO2, CH4, N2O) absorb and re-emit outgoing infrared heat." },
+            { t: "CO2 Equivalent (CO2e)", d: "A standardized metric comparing the warming impact of different greenhouse gases relative to carbon dioxide over a given timeframe." },
+            { t: "Milankovitch Cycles", d: "Long-term orbital variations—axial wobble (precession), tilt changes (~22°–25°), and orbital shape—that influence Earth's climate over tens of thousands of years." },
+            { t: "Ocean Thermal Expansion", d: "The increase in water volume as oceans warm, which is a major contributor to rising global sea levels alongside melting land ice." },
+            { t: "Acid Deposition", d: "Wet (rain, snow, fog) and dry fallout of acidic compounds—mainly sulfuric (H2SO4) and nitric (HNO3) acids—from SO2 and NOx emissions." },
+            { t: "Logarithmic pH Scale", d: "A scale where each whole-number decrease represents a tenfold (10x) increase in hydrogen ion acidity." },
+            { t: "Limestone Buffering", d: "The ability of calcium carbonate (CaCO3) in rocks and soils to neutralize acid deposition, unlike low-buffering granite terrain." },
+            { t: "Acid-Mobilized Aluminum", d: "Aluminum leached from soils into waterways by acid rain, damaging fish gills/reproduction and raising concerns over drinking water and neurotoxicity." },
+            { t: "Cap-and-Trade (SO2)", d: "A market-based policy setting an emissions cap and issuing tradable allowances so utilities cut sulfur dioxide where it is cheapest." },
+            { t: "Stratospheric Ozone Layer", d: "The ozone (O3) concentration in the stratosphere (~9–18 miles up) that absorbs harmful ultraviolet (UV-B) radiation before it reaches the surface." },
+            { t: "Chlorofluorocarbons (CFCs)", d: "Synthetic chemicals once widely used in refrigerants, aerosols, and foams that drift to the stratosphere and release chlorine atoms that destroy ozone." },
+            { t: "Montreal Protocol", d: "Landmark international treaty phasing out ozone-depleting substances like CFCs, leading to gradual declines in CFC concentrations." },
+            { t: "Ozone Lag Time", d: "The multi-decade delay in stratospheric ozone recovery caused by long-lived chemicals already in the atmosphere and ongoing emissions like N2O." },
+            { t: "Mineral Reserve", d: "The portion of a mineral resource that is identified and economically and legally feasible to extract under current conditions." },
+            { t: "Strategic Minerals", d: "Minerals critical to a nation's economy and defense whose supply chains may be vulnerable to geopolitical disruption or import reliance." },
+            { t: "Strip Mining", d: "Surface mining that removes layers of soil and rock ('overburden') to extract shallow deposits like coal, oil sands, or gravel." },
+            { t: "Overburden", d: "The soil and rock overlying a mineral or coal deposit that must be removed during surface mining." },
+            { t: "Subsurface Mining", d: "Underground mining via shafts and tunnels to reach deep ore/coal seams, carrying high safety risks such as collapses, dust, and gas." },
+            { t: "Mountaintop Removal", d: "An Appalachian coal mining method that blasts off mountaintops and dumps debris ('valley fills') into adjacent valleys and streams." },
+            { t: "Acid Mine Drainage", d: "Sulfuric acid runoff formed when sulfide minerals in exposed rock or mine waste react with oxygen and water, leaching toxic metals." },
+            { t: "Smelting", d: "High-temperature heating and chemical reduction used to extract pure metal from ore, capable of releasing SO2 and toxic heavy metals." },
+            { t: "Depletion Allowance", d: "A tax provision allowing mineral/oil/gas producers to deduct resource depletion, which can lower extraction costs relative to recycling." },
+            { t: "Ore Grade Declining Returns", d: "As high-grade ores deplete, mining lower-grade ores requires moving more rock and using disproportionately more energy per unit of metal." },
+            { t: "Net Energy (EROEI)", d: "The usable energy gained from an energy source minus the energy required to find, extract, process, and deliver it." },
+            { t: "Oil Sands (Tar Sands)", d: "Deposits of sand, clay, and heavy bitumen (heavily concentrated in Alberta, Canada, and Venezuela) requiring intensive processing to yield oil." },
+            { t: "Nuclear Fission", d: "The splitting of heavy atomic nuclei (such as Uranium-235) triggered by neutrons, releasing large amounts of heat energy in nuclear power plants." },
+            { t: "Uranium-235 vs. Uranium-238", d: "U-235 is the fissile isotope fueling standard nuclear reactors; U-238 makes up most natural uranium and can convert into plutonium-239." },
+            { t: "Control Rods & Moderator", d: "Reactor components that slow neutrons (moderator) to sustain fission and absorb excess neutrons (control rods) to regulate reaction rate." },
+            { t: "High-Level Radioactive Waste", d: "Highly radioactive spent nuclear fuel and reprocessing waste requiring secure, long-term isolation over thousands of years." },
+            { t: "Nuclear Fusion", d: "Combining light hydrogen isotopes (like deuterium and tritium) at extreme temperatures to form helium and release energy, with high technical hurdles." },
+            { t: "Alpha Radiation", d: "Heavy, positively charged particles (2 protons, 2 neutrons) easily stopped by paper or outer skin, but harmful if inhaled or ingested." },
+            { t: "Beta Radiation", d: "High-speed electrons or positrons emitted during radioactive decay that penetrate further than alpha particles and require denser shielding." },
+            { t: "Gamma Radiation", d: "High-energy electromagnetic waves with deep penetrating power that require thick lead or concrete shielding." },
+            { t: "Energy Conservation", d: "Reducing total energy use by changing behavior or limiting demand (e.g., turning off lights, driving less, lowering thermostat setpoints)." },
+            { t: "Energy Efficiency", d: "Achieving the same or greater useful work/service using less energy input through better technology (e.g., LEDs, heat pumps, high-mpg vehicles)." },
+            { t: "Hydropower", d: "Electricity generated from flowing or falling water; the largest source of renewable electricity globally, though large dams alter river ecosystems." },
+            { t: "Solar Photovoltaic (PV)", d: "Semiconductor technology that converts sunlight directly into electricity, one of the fastest-growing renewable power sources worldwide." },
+            { t: "Wind Power", d: "Kinetic energy of moving air converted into electricity via wind turbines; strong in windy coastal/plains regions and leading global capacity growth." },
+            { t: "Geothermal Energy", d: "Heat energy drawn from Earth's interior for direct heating or electricity generation, especially viable in geologically active regions." }
+        ];
+
+        // 48 Analytical & Stats-Focused MCQs (Chapters 17-23)
+        const mcqData = [
+            { q: "In municipal solid waste (MSW) composition, which material category typically makes up the single largest share in the U.S.?", o: ["Plastics (~12%)", "Paper and paperboard (~34%)", "Metals (~8%)", "Glass (~5%)"], a: 1, f: "Paper and paperboard account for the largest share of municipal solid waste (~34.2% in the MSW breakdown), ahead of yard and food wastes." },
+            { q: "Why is 'source reduction' considered more sustainable than recycling in Chapter 17?", o: ["It turns trash into fertilizer automatically", "It prevents waste and raw-material extraction from happening in the first place without needing processing energy", "It eliminates all need for landfills forever", "It works only on hazardous nuclear waste"], a: 1, f: "Source reduction stops waste at the source—saving energy, water, and virgin materials—whereas recycling still requires collection, sorting, and processing energy." },
+            { q: "Compared to European nations like Germany, France, Spain, and Italy, how does U.S. per-capita municipal waste generation compare?", o: ["About half as much per person", "Roughly twice as much per person (~4.5 lbs/day vs. ~2.2 lbs/day)", "Nearly identical per person", "Lower than all other industrialized nations"], a: 1, f: "The U.S. generates roughly 4.5 lbs of MSW per capita per day, about double the ~2.2 lbs/day rate seen in countries like Germany, France, Spain, and Italy." },
+            { q: "Approximately what share of U.S. municipal solid waste is recovered via recycling and composting, and what is the largest disposal destination?", o: ["~80% recycled; mostly incinerated", "~32.5% recovered; roughly 55% landfilled and ~12.5% incinerated", "~10% recycled; 90% ocean-dumped", "~50% incinerated; 50% composted"], a: 1, f: "Roughly 32.5% of U.S. MSW is recycled/composted, while about 55% goes to landfills and around 12.5% is incinerated." },
+            { q: "Which recycling comparison accurately reflects energy savings in Chapter 17?", o: ["Recycling aluminum saves up to ~90–95% of the energy compared to producing it from raw ore", "Recycling aluminum uses more energy than mining bauxite", "Recycling paper creates zero air or water pollution", "Recycling steel saves less energy than recycling glass"], a: 0, f: "Aluminum recycling saves around 90–95% of the energy required to produce aluminum from raw bauxite ore." },
+            { q: "How does 'source separation' differ from 'end-point separation' in recycling programs?", o: ["Source separation happens at landfills; end-point happens at home", "Source separation sorts recyclables at home/curbside for higher purity; end-point sorts mixed waste later", "End-point separation uses only compostable food waste", "There is no difference between the two"], a: 1, f: "Source separation divides materials early before contamination occurs, improving recovery quality and reducing sorting headaches." },
+            { q: "What historic hazardous waste site in Niagara Falls, NY (declared a disaster in 1978) helped spur Superfund legislation holding polluters liable?", o: ["Love Canal", "Bikini Atoll", "Three Mile Island", "Aral Sea"], a: 0, f: "Love Canal was a toxic waste site whose discovery and health impacts helped drive Superfund (CERCLA) legislation to clean up hazardous sites and hold responsible parties liable." },
+            { q: "Which air pollution control device is specifically designed to capture very fine particulates (<1 micron) by charging particles and collecting them on an oppositely charged plate?", o: ["Cyclone separator", "Electrostatic precipitator", "Limestone scrubber", "Catalytic converter"], a: 1, f: "Electrostatic precipitators charge particles and attract them to oppositely charged collector plates, effectively capturing fine particulates." },
+            { q: "What is the main environmental trade-off of a limestone (CaCO3) flue gas desulfurization scrubber at a coal power plant?", o: ["It increases carbon monoxide emissions", "It removes SO2 from exhaust gas but produces wet sludge/solid waste that must be managed or disposed of", "It turns exhaust into pure drinking water", "It eliminates all carbon dioxide emissions"], a: 1, f: "While scrubbers sharply reduce SO2 emissions, they generate scrubber sludge/solid waste that requires proper handling and disposal." },
+            { q: "How does a three-way catalytic converter improve on a two-way oxidation catalytic converter?", o: ["It removes sulfur dioxide instead of carbon dioxide", "It also reduces nitrogen oxides (NOx) in addition to oxidizing CO and VOCs", "It runs without any metal catalysts", "It eliminates the need for fuel altogether"], a: 1, f: "A three-way catalytic converter addresses all three major auto tailpipe pollutants: NOx, CO, and unburned hydrocarbons/VOCs." },
+            { q: "What happened during the October 26, 1948 air pollution disaster in Donora, Pennsylvania?", o: ["A volcanic ash cloud buried the town", "A thermal inversion trapped industrial pollutants in a valley, causing 20 deaths and ~6,000 illnesses", "A nuclear reactor meltdown evacuated the county", "A pipeline leak caused acid rain across the Midwest"], a: 1, f: "Stagnant air and a thermal inversion trapped industrial fumes in Donora's valley, causing severe illness (~6,000 people) and 20 deaths." },
+            { q: "Why does Chicago's urban heat and particulate plume affect rainfall downwind toward La Porte, Indiana?", o: ["Urban heat rises and particulates act as condensation nuclei, promoting cloud formation and precipitation downwind", "Chicago pumps lake water across state lines in clouds", "Particulates stop all rain from falling in Illinois", "Wind always blows from Indiana into Lake Michigan"], a: 0, f: "Urban heat islands and particulates/condensation nuclei from metropolitan areas can enhance convective lift and downwind precipitation." },
+            { q: "Which indoor air pollutant comes from the radioactive decay of uranium and enters homes through basement cracks, contributing to lung cancer?", o: ["Ozone", "Radon", "Sulfur dioxide", "Carbon disulfide"], a: 1, f: "Radon is a naturally occurring radioactive gas formed from uranium decay that seeps into buildings through foundation/basement cracks." },
+            { q: "Approximately what percentage of incoming solar radiation is absorbed and converted into heat by Earth's surface and atmosphere?", o: ["About 15%", "About 30%", "About 67%", "About 95%"], a: 2, f: "Roughly 67% of incoming solar radiation is absorbed/converted to heat, while about 30–32% is reflected back to space." },
+            { q: "In the global energy balance and solar spectrum covered in Chapter 19, which two bands make up ~95% of the sun's energy?", o: ["X-rays and ultraviolet", "Visible light (~55%) and infrared/heat (~40%)", "Radio waves and microwaves", "Gamma rays and cosmic rays"], a: 1, f: "Roughly 95% of the sun's energy consists of visible light (~55%) and heat/infrared radiation (~40%)." },
+            { q: "Which statement accurately compares CO2 with methane (CH4), nitrous oxide (N2O), and CFCs?", o: ["CO2 is more potent per molecule than CFCs", "CO2 is less potent per molecule than CH4, N2O, and CFCs, but is emitted in huge volumes and drives major warming", "CFCs are naturally occurring gases with zero warming effect", "Nitrous oxide has no greenhouse effect"], a: 1, f: "Methane, nitrous oxide, and especially CFCs have much higher per-molecule global warming potential than CO2, while CO2's massive abundance and persistence make it central." },
+            { q: "Roughly what share of anthropogenic CO2 emissions comes from fossil fuel combustion versus deforestation/land-use change?", o: ["50% fossil fuels / 50% deforestation", "About 80% fossil fuels / about 20% deforestation", "About 20% fossil fuels / about 80% deforestation", "99% deforestation / 1% fossil fuels"], a: 1, f: "Fossil fuel combustion accounts for roughly 80% of human CO2 emissions, with deforestation/land clearing accounting for around 20%." },
+            { q: "Which of the following is a natural climate cycle involving Earth's axial wobble, tilt angle (~22°–25°), and orbital shape?", o: ["El Niño-Southern Oscillation", "Milankovitch cycles", "Haber-Bosch cycle", "Rock cycle"], a: 1, f: "Milankovitch cycles describe orbital and axial variations (precession/wobble, obliquity/tilt, and eccentricity) that influence long-term climate." },
+            { q: "How much has sea level risen over roughly the past century, driven largely by thermal expansion and melting land ice?", o: ["About 6–8 inches", "About 20 feet", "Less than 0.1 inches", "About 10 meters"], a: 0, f: "Sea levels have risen roughly 6–8 inches over the past century as warming oceans expand thermally and glaciers/ice sheets melt." },
+            { q: "Acid deposition is primarily composed of which two acids formed from sulfur dioxide and nitrogen oxides?", o: ["Hydrochloric acid and citric acid", "Sulfuric acid (H2SO4) and nitric acid (HNO3)", "Carbonic acid and acetic acid", "Phosphoric acid and boric acid"], a: 1, f: "Sulfur oxides and nitrogen oxides react in the atmosphere to form sulfuric acid (roughly 60–70% of acid rain acidity) and nitric acid (roughly 30–40%)." },
+            { q: "Because the pH scale is logarithmic, rain with a pH of 4.0 is how much more acidic than rain with a pH of 6.0?", o: ["2 times more acidic", "20 times more acidic", "100 times more acidic", "1,000 times more acidic"], a: 2, f: "Each 1-unit drop in pH is a 10-fold increase in acidity, so a 2-unit drop (from 6 to 4) is 10 × 10 = 100 times more acidic." },
+            { q: "Which bedrock/soil type is better able to buffer ('neutralize') acid deposition?", o: ["Limestone (CaCO3)", "Pure granite", "Quartz sand", "Basalt glass"], a: 0, f: "Limestone (calcium carbonate) helps neutralize acids, whereas low-buffering granite and thin acidic soils are more vulnerable." },
+            { q: "How does acid deposition harm aquatic life and drinking water supplies?", o: ["By freezing lakes year-round", "By lowering pH and leaching toxic metals like aluminum and mercury from soils and pipes", "By removing all dissolved minerals from seawater", "By increasing oxygen levels above saturation"], a: 1, f: "Acidic water leaches aluminum from soils and metals (like lead or aluminum) from plumbing/water systems, harming fish reproduction and human health." },
+            { q: "Where is the protective stratospheric ozone layer located, and what harmful radiation does it filter?", o: ["In the troposphere; filters infrared heat", "In the stratosphere (~9–18 miles up); filters ultraviolet (UV) radiation", "At sea level; filters visible light", "In the thermosphere; filters radio waves"], a: 1, f: "Stratospheric ozone sits roughly 9–18 miles above Earth's surface and absorbs much of the sun's harmful ultraviolet (UV-B) radiation." },
+            { q: "Approximately how many ozone molecules can a single chlorine atom from a CFC molecule destroy in a catalytic chain reaction?", o: ["1 molecule", "Up to ~100,000 ozone molecules", "Only 10 molecules", "Zero molecules"], a: 1, f: "Chlorine radicals act as catalysts in ozone destruction, enabling a single chlorine atom to destroy up to ~100,000 ozone molecules." },
+            { q: "Why did stratospheric ozone depletion continue even after international agreements like the Montreal Protocol restricted CFCs?", o: ["Because CFCs have long atmospheric lifetimes/lag times and other gases like N2O also deplete ozone", "Because treaties banned solar panels", "Because ozone only exists in summer", "Because chlorine is harmless to ozone"], a: 0, f: "Long-lived ozone-depleting substances already in the atmosphere take decades to clear, and nitrous oxide (N2O) is an unregulated ozone depleter." },
+            { q: "What is the key distinction between mineral 'reserves' and 'total resources'?", o: ["Reserves are imaginary; total resources are already mined", "Reserves are identified deposits economically and legally feasible to extract today, while total resources are much broader", "Total resources never change; reserves never change", "Reserves only include renewable minerals"], a: 1, f: "Reserves are a subset of total resources that can be profitably and legally extracted under current economic and technological conditions." },
+            { q: "Roughly what share of global mineral/energy consumption does the United States account for relative to its population (~4.5% of the world)?", o: ["About 4.5%", "About 20%", "About 65%", "Less than 1%"], a: 1, f: "The U.S., with ~4.5% of the world's population, consumes around 20% of global mineral/energy resources." },
+            { q: "Which mining method blasts off mountain summits and dumps excess rock/debris ('valley fills') into nearby valleys and streams?", o: ["Placer mining", "Mountaintop removal", "Solution mining", "Subsurface drift mining"], a: 1, f: "Mountaintop removal—common in Appalachia for coal—removes mountaintops and places overburden into valleys, burying streams and altering watersheds." },
+            { q: "What chemical process causes 'acid mine drainage'?", o: ["Saltwater intrusion into aquifers", "Oxidation of sulfide minerals in exposed rock/waste with air and water producing sulfuric acid", "Neutralization of acid with limestone", "Evaporation of pure rainwater"], a: 1, f: "When sulfide-bearing rock is exposed to oxygen and water, sulfuric acid forms and leaches toxic heavy metals into nearby waterways." },
+            { q: "What happens to the energy required to extract a metal as ore grade becomes lower and lower?", o: ["Energy required drops to zero", "Energy required rises sharply because more rock must be mined, crushed, and processed per ton of metal", "Energy required stays constant regardless of grade", "Lower-grade ores require less energy than high-grade ores"], a: 1, f: "Declining ore grades mean moving and processing much larger volumes of rock per unit of metal, causing energy demand to climb steeply." },
+            { q: "Which two regions hold the largest deposits of oil sands (tar sands) / heavy oil?", o: ["Iceland and Greenland", "Alberta, Canada and Venezuela", "Japan and South Korea", "Egypt and Greece"], a: 1, f: "Venezuela and Alberta, Canada hold the world's largest oil sands / extra-heavy oil accumulations, though extraction and upgrading are energy-intensive." },
+            { q: "Which country is by far the world's largest producer and consumer of coal?", o: ["United States", "China", "Brazil", "Norway"], a: 1, f: "China is the world's top coal producer and consumer (accounting for roughly half or more of global coal output/use), followed by countries like India and Indonesia." },
+            { q: "Which country ranks #1 globally in both crude oil and natural gas production?", o: ["Saudi Arabia", "United States", "Australia", "Germany"], a: 1, f: "The United States is the world's leading producer of both crude oil and natural gas." },
+            { q: "Among coal ranks noted in class (such as anthracite vs. lignite), which has the highest carbon content?", o: ["Anthracite", "Lignite", "Peat", "Bituminous coal always has more carbon than anthracite"], a: 0, f: "Anthracite is the highest-rank coal with the highest carbon content and heat energy per unit weight, whereas lignite is lower-rank with higher moisture." },
+            { q: "In nuclear fission reactors, what is the role of control rods?", o: ["To generate electricity directly from sunlight", "To absorb excess neutrons and regulate the rate of the fission chain reaction", "To convert uranium into coal", "To cool the outside of the power plant"], a: 1, f: "Control rods absorb neutrons to keep the nuclear chain reaction steady and prevent overheating/runaway fission." },
+            { q: "Which type of nuclear radiation can generally be stopped by a sheet of paper or the outer layer of human skin, yet is dangerous if inhaled or ingested?", o: ["Gamma rays", "Alpha particles", "X-rays", "Neutron beams only"], a: 1, f: "Alpha particles have low penetrating power outside the body (stopped by paper/skin) but cause severe localized tissue damage if inhaled or ingested." },
+            { q: "Which form of nuclear radiation has the highest penetrating power and typically requires thick lead or concrete shielding?", o: ["Alpha radiation", "Beta radiation", "Gamma radiation", "Visible light"], a: 2, f: "Gamma rays are high-energy electromagnetic radiation with deep penetration, requiring dense shielding such as thick lead or concrete." },
+            { q: "How does nuclear 'fusion' differ from nuclear 'fission'?", o: ["Fusion splits heavy uranium nuclei; fusion is already the main commercial reactor type", "Fusion joins light nuclei (like hydrogen isotopes) to release energy; fission splits heavy nuclei", "Fission uses no neutrons; fusion uses coal", "They are identical processes with different names"], a: 1, f: "Fission splits heavy nuclei (such as U-235), while fusion fuses light nuclei (such as deuterium and tritium) and faces major high-temperature containment challenges." },
+            { q: "What is the primary challenge with 'high-level radioactive waste' from nuclear power plants?", o: ["It decomposes completely in 24 hours", "It remains dangerously radioactive for thousands of years and requires secure long-term storage/isolation", "It can be safely recycled into household batteries", "It only exists in wind turbines"], a: 1, f: "Spent fuel and high-level nuclear waste stay hazardous over very long timescales, making permanent geologic/long-term storage politically and technically difficult." },
+            { q: "Which distinction accurately separates 'energy conservation' from 'energy efficiency'?", o: ["Conservation is using better technology; efficiency is turning off lights", "Conservation reduces total energy demand/use; efficiency delivers the same service with less energy input", "Efficiency only applies to fossil fuels; conservation only applies to solar", "There is no difference between them"], a: 1, f: "Conservation lowers overall consumption/demand (e.g., driving less, lowering thermostats), while efficiency improves how effectively energy is converted into useful work." },
+            { q: "Historically, which renewable energy source has generated the largest share of renewable electricity worldwide?", o: ["Solar photovoltaics", "Hydropower", "Geothermal", "Tidal barrages"], a: 1, f: "Hydropower has long been the largest source of renewable electricity globally, while solar PV and wind have been the fastest-growing additions." },
+            { q: "Which country leads the world in total renewable electricity generation and installed wind/solar/hydro capacity?", o: ["China", "Iceland", "Costa Rica", "Luxembourg"], a: 0, f: "China leads globally in total renewable electricity generation and installed wind, solar, and hydropower capacity due to its massive scale and rapid buildout." },
+            { q: "Why do countries like Norway, Iceland, or Costa Rica often have very high renewable percentages in their electricity mix?", o: ["They burn more coal than any other nations", "They rely heavily on abundant domestic hydro and/or geothermal resources relative to electricity demand", "They have no electrical grids", "They import 100% of their electricity from coal plants"], a: 1, f: "High-share renewable grids often leverage abundant local resources—such as hydropower in Norway/Costa Rica or geothermal and hydro in Iceland." },
+            { q: "What is the main operational challenge of relying heavily on wind and solar power without adequate grid infrastructure?", o: ["They release large amounts of SO2", "Intermittency/variability (output changes with weather and time of day), requiring storage, transmission, or backup balancing", "They require mining uranium", "They cannot be scaled beyond 1 megawatt"], a: 1, f: "Because sunlight and wind vary over time, integrating high shares of wind and solar requires energy storage, grid transmission, demand flexibility, or dispatchable backup." },
+            { q: "Which region or country is especially well-suited for geothermal power due to volcanic/tectonic heat near Earth's crust?", o: ["Iceland (and parts of the U.S. West, Indonesia, Philippines)", "Low-lying coral atolls with no volcanic activity", "Flat interior plains far from tectonic boundaries", "Antarctic ice shelves with zero geothermal access"], a: 0, f: "Geothermal energy is most accessible where underground heat is close to the surface, such as volcanic/tectonic regions like Iceland, Indonesia, the Philippines, and the western U.S." },
+            { q: "Why do many energy analysts view improving energy efficiency and conservation as the 'first fuel' in a sustainable energy transition?", o: ["Because every unit of energy saved avoids fuel costs, emissions, and infrastructure expansion", "Because efficiency creates unlimited free fossil fuels", "Because conservation requires no planning or policy", "Because efficiency eliminates the need for any electrical grid"], a: 0, f: "Saving energy through efficiency and conservation directly reduces demand, lowers consumer costs, and cuts emissions without adding generation capacity." },
+            { q: "Roughly what share of global energy comes from biomass, and where can wood/biomass account for up to ~90% of energy use?", o: ["~15% globally; up to ~90% in some developing regions", "~80% globally; 0% in developing regions", "~2% globally; 100% in Iceland", "~50% globally; 5% in rural areas"], a: 0, f: "Biomass provides roughly 15% of global energy overall and can represent up to ~90% of energy use in developing areas relying heavily on fuelwood." }
+        ];
+
+        let currentMC = 0;
+        const quizContainer = document.getElementById('quiz-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressTxt = document.getElementById('mc-progress');
+
+        function loadMCQs() {
+            quizContainer.innerHTML = '';
+            mcqData.forEach((item, index) => {
+                let div = document.createElement('div');
+                div.className = `mc-question ${index === 0 ? 'active-q' : ''}`;
+                div.id = `mcq-${index}`;
+
+                let html = `<p style="font-size: 18px;"><strong>${index + 1}. ${item.q}</strong></p><div class="mc-options">`;
+                item.o.forEach((opt, oIndex) => {
+                    html += `<button onclick="checkAnswer(this, ${index}, ${oIndex})">${opt}</button>`;
+                });
+                html += `</div><div class="feedback" id="feedback-${index}">${item.f}</div>`;
+                div.innerHTML = html;
+                quizContainer.appendChild(div);
+            });
+        }
+
+        function navMC(dir) {
+            document.getElementById(`mcq-${currentMC}`).classList.remove('active-q');
+            currentMC += dir;
+            document.getElementById(`mcq-${currentMC}`).classList.add('active-q');
+
+            prevBtn.disabled = currentMC === 0;
+            nextBtn.disabled = currentMC === mcqData.length - 1;
+            progressTxt.innerText = `Question ${currentMC + 1} of ${mcqData.length}`;
+        }
+
+        function checkAnswer(btn, qIndex, oIndex) {
+            const options = btn.parentElement.children;
+            for (let opt of options) { opt.disabled = true; }
+            const feedback = document.getElementById(`feedback-${qIndex}`);
+            feedback.style.display = "block";
+
+            if (oIndex === mcqData[qIndex].a) {
+                btn.classList.add('correct-ans');
+            } else {
+                btn.classList.add('wrong-ans');
+                options[mcqData[qIndex].a].classList.add('correct-ans');
+            }
+        }
+
+        // --- FLASHCARD LOGIC ---
+        let currentCard = 0;
+        function updateCard() {
+            document.getElementById('fc-front').innerHTML = termData[currentCard].t;
+            document.getElementById('fc-back').innerHTML = `<p>${termData[currentCard].d}</p>`;
+            document.getElementById('fc-counter').innerText = `${currentCard + 1} / ${termData.length}`;
+            document.querySelector('.flashcard').classList.remove('flipped');
+        }
+        function navCard(dir) {
+            currentCard = (currentCard + dir + termData.length) % termData.length;
+            updateCard();
+        }
+
+        // --- MATCHING LOGIC ---
+        let selectedTerm = null;
+        let selectedDef = null;
+        let matchesFound = 0;
+
+        function initMatching() {
+            const termsCol = document.getElementById('match-terms');
+            const defsCol = document.getElementById('match-defs');
+            termsCol.innerHTML = '';
+            defsCol.innerHTML = '';
+            matchesFound = 0;
+            selectedTerm = null;
+            selectedDef = null;
+
+            let roundData = [...termData].sort(() => 0.5 - Math.random()).slice(0, 10);
+            let terms = [...roundData].sort(() => 0.5 - Math.random());
+            let defs = [...roundData].sort(() => 0.5 - Math.random());
+
+            terms.forEach(t => {
+                let div = document.createElement('div');
+                div.className = 'match-item';
+                div.innerText = t.t;
+                div.onclick = () => selectMatch(div, t.t, 'term');
+                termsCol.appendChild(div);
+            });
+
+            defs.forEach(d => {
+                let div = document.createElement('div');
+                div.className = 'match-item';
+                div.innerText = d.d;
+                div.onclick = () => selectMatch(div, d.t, 'def');
+                defsCol.appendChild(div);
+            });
+        }
+
+        function selectMatch(element, id, type) {
+            if (element.classList.contains('matched')) return;
+
+            element.parentElement.querySelectorAll('.match-item').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+
+            if (type === 'term') selectedTerm = { element, id };
+            else selectedDef = { element, id };
+
+            if (selectedTerm && selectedDef) {
+                if (selectedTerm.id === selectedDef.id) {
+                    selectedTerm.element.classList.replace('selected', 'matched');
+                    selectedDef.element.classList.replace('selected', 'matched');
+                    matchesFound++;
+                    if (matchesFound === 10) {
+                        setTimeout(() => alert("Round Complete! Click 'Load New Round' to practice 10 new terms."), 300);
+                    }
+                } else {
+                    let t = selectedTerm.element, d = selectedDef.element;
+                    setTimeout(() => {
+                        t.classList.remove('selected');
+                        d.classList.remove('selected');
+                    }, 600);
+                }
+                selectedTerm = null;
+                selectedDef = null;
+            }
+        }
+
+        // Initialize App
+        loadMCQs();
+        updateCard();
+        initMatching();
+    </script>
+</body>
+</html>
